@@ -43,13 +43,13 @@ th.nm{z-index:2;padding-right:22px}
 .lp td,.lp th{border:1px solid var(--bd);font-size:12px;padding:4px 3px}.lp td{min-width:22px}.lp th.rot{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:6px 2px;text-align:left;font-weight:600}.lp .b{font-weight:700;background:rgba(31,111,235,.10)}
 .tabs.mn{flex-wrap:wrap}.tabs.mn button{flex:1 1 88px}
 .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}
-.st{cursor:pointer}
+.st{cursor:pointer;font-size:13px;padding:6px 12px}.st:hover{border-color:var(--ac)}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.md>div{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:16px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
 </style></head><body><main>
 <div class="top"><h1>📋 Rekod Perkembangan Murid (RPM)</h1><span class="st" id="st" onclick="drvChip()">Memuatkan…</span></div>
 <div id="cb"></div><div id="er"></div><div id="hd"></div>
 <div id="v"></div>
-<p class="mu">Data anda disimpan dalam Google Drive anda sendiri (folder "RPM Data"). Pembangun tidak melihat data anda. Elakkan menaip nombor IC. <a href="privasi.html">Dasar Privasi</a> · Versi W1</p>
+<p class="mu">Data anda disimpan dalam Google Drive anda sendiri (folder "RPM Data"). Pembangun tidak melihat data anda. Elakkan menaip nombor IC. <a href="privasi.html">Dasar Privasi</a> · Versi W2</p>
 </main>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -344,8 +344,12 @@ function cbHtml(){let h='';if(inApp&&(S.st==='local'||S.st==='needs'))h+='<div c
  if(S.st==='local')h+='<div class="card"><b>☁️ Sambungkan Google Drive</b><p class="mu" style="margin:4px 0 8px">Data anda akan disimpan dalam Google Drive anda sendiri (folder "RPM Data") dan boleh dibuka di peranti lain. Tanpa sambungan, data hanya ada dalam peranti ini.</p><button class="pri" onclick="connect(\'new\')">Sambung Google Drive</button></div>';
  else if(S.st==='needs')h+='<div class="card"><b>⚠ Sambungan ke Google perlu dibuat semula</b><p class="mu" style="margin:4px 0 8px">Data anda selamat dalam peranti ini dan akan disimpan ke Drive sebaik anda menyambung semula.</p><button class="pri" onclick="connect(\'again\')">Sambung semula</button> <button onclick="connect(\'new\')">Guna akaun lain</button></div>';
  if(S.msg)h+='<div class="card warn">'+esc(S.msg)+'</div>';if(S.note)h+='<div class="card">ℹ '+esc(S.note)+'</div>';return h}
-function stUpd(){const e=document.getElementById('st');if(e)e.textContent=chipTxt();const b=document.getElementById('cb');if(b)b.innerHTML=cbHtml()}
-function drvChip(){if(S.st==='local')connect('new');else if(S.st==='needs')connect('again');else syncNow()}
+function stUpd(){const e=document.getElementById('st');if(e)e.textContent=chipTxt()+' ▾';const b=document.getElementById('cb');if(b)b.innerHTML=cbHtml()}
+async function drvChip(){if(S.st==='conn')return;const lk=S.acc!=='local',dirty=Object.keys(S.dirty).length;
+ let h='<div>Akaun: '+(lk?'<b>'+esc(S.email||'akaun Google')+'</b>':'<i>belum disambungkan</i>')+'</div><div class="mu" style="margin-top:4px">'+esc(chipTxt())+'</div>';
+ h+=lk?'<div class="mu" style="margin-top:4px">'+(dirty?dirty+' kelas menunggu untuk disimpan. ':'Semua perubahan telah disimpan. ')+'Data disimpan dalam folder "RPM Data" di Google Drive akaun ini.</div>':'<div class="mu" style="margin-top:4px">Data hanya ada dalam peranti ini. Sambungkan Google Drive supaya data disimpan dalam akaun anda dan boleh dibuka di peranti lain.</div>';
+ const acts=!lk?[['Sambung Google Drive',()=>connect('new')]]:S.st==='needs'?[['Sambung semula',()=>connect('again')],['Guna akaun lain',()=>connect('new')],['Putuskan sambungan',disconnect]]:[['Segerak sekarang',syncNow],['Tukar akaun',()=>connect('new')],['Putuskan sambungan',disconnect]];
+ const i=await ask('Akaun &amp; penyimpanan',h,acts.map(a=>a[0]).concat(['Tutup']));if(i<acts.length)acts[i][1]()}
 /* log masuk Google (GIS) */
 let tc=null;const gisReady=()=>window.google&&google.accounts&&google.accounts.oauth2;
 function connect(mode){if(!gisReady()){S.msg='Pustaka log masuk Google belum dimuatkan. Semak sambungan internet dan cuba lagi.';stUpd();return}
