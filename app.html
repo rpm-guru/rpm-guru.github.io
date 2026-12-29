@@ -49,14 +49,14 @@ th.nm{z-index:2;padding-right:22px}
 <div class="top"><h1>📋 Rekod Perkembangan Murid (RPM)</h1><span class="st" id="st" onclick="drvChip()">Memuatkan…</span></div>
 <div id="cb"></div><div id="er"></div><div id="hd"></div>
 <div id="v"></div>
-<p class="mu">Data anda disimpan dalam Google Drive anda sendiri (folder "RPM Data"). Pembangun tidak melihat data anda. Elakkan menaip nombor IC. <a href="privasi.html">Dasar Privasi</a> · Versi W2</p>
+<p class="mu">Data anda disimpan dalam Google Drive anda sendiri (folder "RPM Data"). Pembangun tidak melihat data anda. Elakkan menaip nombor IC. <a href="privasi.html">Dasar Privasi</a> · Versi W3</p>
 </main>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script>
 const COL=['','var(--t1)','var(--t2)','var(--t3)','var(--t4)','var(--t5)','var(--t6)'];
-let GRP=[],armedStd='',msg='',err='',got=false,saved='',C={},mode='load',col=null,loaded=false,armed='',ui={cur:'',subj:'BI',std:'',skill:'Listening',tab:'rec'};
+let GRP=[],armedStd='',msg='',err='',got=false,saved='',C={},mode='load',col=null,loaded=false,armed='',ui={cur:'',subj:'BI',std:'',skill:'Listening',tab:'mur'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem('pbd_ui')||'{}'))}catch(e){}
 ui.addSubj=false;ui.renSubj=false;ui.subjErr='';ui.addAs=false;ui.editAs=false;ui.addHw=false;ui.editHw=false;
 const saveUi=()=>{try{localStorage.setItem('pbd_ui',JSON.stringify(ui))}catch(e){}};
@@ -531,7 +531,7 @@ function draw(){
  let old='';
  if(!ids().length){hd.innerHTML='';v.innerHTML=old+`<div class="card row"><label>Mulakan dengan menambah kelas pertama<input id="cn" placeholder="cth. 4 Cemerlang"></label><button class="pri" onclick="addCls()">+ Kelas</button></div>`;return}
  if(!C[ui.cur])ui.cur=ids()[0];
- hd.innerHTML=`<div class="tabs mn">${[['rec','REKOD TP'],['rin','RINGKASAN PBD'],['hw','REKOD HANTAR TUGASAN'],['lap','LAPORAN'],['mk','MARKAH'],['mur','KELAS & MURID']].map(([k,l])=>`<button class="${ui.tab===k?'on':''}" onclick="tab('${k}')">${l}</button>`).join('')}</div>
+ hd.innerHTML=`<div class="tabs mn">${[['mur','KELAS & MURID'],['rec','REKOD TP'],['rin','RINGKASAN PBD'],['hw','REKOD HANTAR TUGASAN'],['mk','MARKAH'],['lap','LAPORAN']].map(([k,l])=>`<button class="${ui.tab===k?'on':''}" onclick="tab('${k}')">${l}</button>`).join('')}</div>
  <div class="card row"><label>Kelas<select onchange="pick(this.value)">${ids().map(i=>`<option value="${i}" ${i===ui.cur?'selected':''}>${esc(C[i].name)}</option>`).join('')}</select></label></div>`;
  v.innerHTML=ui.tab==='rin'?rin():ui.tab==='mur'?mur():ui.tab==='mk'?mk():ui.tab==='lap'?lap():ui.tab==='hw'?hw(cls()):rek()}
 window.addEventListener('error',e=>{err='Ralat dalam dashboard: '+e.message;try{draw()}catch(x){}});
